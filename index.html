@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>My GPA Simulator</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; background: #e8fff7; }
+        .card { background: white; width: 300px; margin: 50px auto; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);}
+        button { background: #007bff; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>GPAシミュレーター</h2>
+        <p>成績（4点満点）を入力:</p>
+        <p>A=4 B=3 C=2 D=1</p>
+        <input type="number" id="grade" placeholder="4, 3, 2, 1..." min="0" max="4">
+        <button onclick="addGrade()">追加</button>
+        <button onclick="resetData()" style="background: #6c757d;">リセット</button>
+        <h3 id="result">現在のGPA: 0.00</h3>
+    </div>
+
+    <script>
+        let grades = [];
+
+        function addGrade() {
+            let input = document.getElementById('grade');
+            let num = Number(input.value); 
+
+            if (input.value !== "") {
+                grades.push(num); 
+                let total = 0;
+                for (let i = 0; i < grades.length; i++) {
+                    total = total + grades[i];
+                }
+                let avg = total / grades.length;
+                document.getElementById('result').innerText = "現在のGPA: " + avg.toFixed(2);
+                input.value = "";
+            }
+        }
+        function resetData() {
+            grades = []; 
+            document.getElementById('result').innerText = "現在のGPA: 0.00";
+        }
+    </script>  
+</body>
+</html>
